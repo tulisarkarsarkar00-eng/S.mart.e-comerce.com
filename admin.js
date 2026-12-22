@@ -5,7 +5,19 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
  function notice(id,t){$(id).textContent=t}
  function showDashboard(user){$('login-panel').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;$('admin-email').textContent=user.email||'Admin';}
- async function checkAdmin(user){const {data,error}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error||!data)throw new Error('This account is not on the S.mart admin allowlist. Ask the project owner to add its user ID in Supabase.');}
+async function checkAdmin(user) {
+  const { data, error } = await client.rpc('is_smart_admin');
+
+  if (error) {
+    throw new Error('Admin check failed: ' + error.message);
+  }
+
+  if (data !== true) {
+    throw new Error(
+      'This account is not on the S.mart admin allowlist.'
+    );
+  }
+}
  async function start(user){await checkAdmin(user);showDashboard(user);await Promise.all([loadProducts(),loadOrders(),loadSettings()]);}
  $('login-form').addEventListener('submit',async e=>{e.preventDefault();if(!client){notice('login-msg','First configure supabase-config.js using your Supabase project URL and anon key.');return;}const f=new FormData(e.target);const {data,error}=await client.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){notice('login-msg',error.message);return;}try{await start(data.user)}catch(err){notice('login-msg',err.message);await client.auth.signOut()}});
  $('logout').addEventListener('click',async()=>{await client?.auth.signOut();location.reload()});
