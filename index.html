@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A student-focused Pokémon card and booster pack catalogue for RCESC.">
+<title>S.mart | S Point Mart - Pokémon Cards & Packs</title>
+<meta name="description" content="S.mart (S Point Mart) — Pokémon individual cards and booster packs for eligible RCESC students. Free shipping.">
+<meta name="keywords" content="S.mart, S Point Mart, Smart Mart, Pokémon cards, booster packs, RCESC">
+<meta property="og:title" content="S.mart | S Point Mart">
+<meta property="og:description" content="Pokémon cards, booster packs, and handmade Pokémon accessories.">
+<meta property="og:image" content="assets/booster-packs(2).webp">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-name">S.mart<small>S POINT MART</small></span></a>
+  <nav><a href="#shop">Shop</a><a href="#honesty">Authenticity</a><a href="#info">Store Info</a><a class="admin-nav" href="admin.html">Admin</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">COLLECT • TRADE • ENJOY</p>
+    <h1 id="hero-title">Your next card<br><em>starts here.</em></h1>
+    <p class="hero-sub" id="hero-subtitle">Browse Pokémon cards, booster packs, and handmade Pokémon accessories in one simple catalogue. Fixed selling prices.</p>
+    <a class="primary" href="https://wa.me/8801743786512?text=Hello%20S.mart%2C%20I%20would%20like%20to%20order%20from%20your%20catalogue." target="_blank" rel="noopener">Order Now <span>↗</span></a>
+  </div>
+  <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span>★</span><b>POKÉMON</b><small>TRADING CARD COLLECTION</small><i>Gotta collect 'em!</i></div></div>
+</section>
+<section class="notice">
+  <div class="notice-icon">ⓘ</div>
+  <div><strong>Who this store is for</strong><p id="store-notice">Only for students under Class 8, and only within RCESC (Ramu Cantonment English School and College).</p></div>
+</section>
+<section class="shop-section" id="shop">
+  <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>Shop products</h2></div><span class="count" id="count"></span></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Search cards and packs…" aria-label="Search products"><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Individual Cards">Individual Cards</button><button class="filter" data-filter="Booster Packs">Booster Packs</button><button class="filter" data-filter="Card Collection">Collections</button><button class="filter" data-filter="Handmade Products">Handmade</button></div></div>
+  <div class="product-grid" id="products"></div>
+</section>
+<section class="honesty" id="honesty">
+  <div><p class="eyebrow">OUR PROMISE</p><h2>Honest labels.<br><em>No confusion.</em></h2></div>
+  <div class="honesty-copy"><p id="authenticity-text">We will clearly identify whether each item is genuine or an unofficial replica. Unofficial products will never be presented as official Pokémon products.</p><p class="status-note">Authenticity information for the currently listed items has not yet been supplied. Please check the label with the seller before making a decision.</p></div>
+</section>
+<section class="store-info" id="info">
+  <div><p class="eyebrow">GOOD TO KNOW</p><h2>Simple, clear pricing.</h2></div>
+  <div class="info-grid"><article><span>৳</span><h3>Fixed prices</h3><p>The prices shown are the selling prices.</p></article><article><span>↗</span><h3>Free shipping</h3><p>Shipping cost is free.</p></article><article><span>▣</span><h3>Booster packs</h3><p>Booster packs are ৳40 per pack — not for the whole display.</p></article></div>
+</section>
+
+<section class="founder">
+  <p class="eyebrow">ABOUT THE STORE</p>
+  <h2>Founded by <em id="founder-name">Shuvro M Roy</em></h2>
+  <p>S.mart (S Point Mart) is a student-focused card store for the RCESC community.</p>
+  <div class="contact-card">
+    <div><strong>WhatsApp Contact</strong><span id="whatsapp-display">01743-786512</span></div>
+    <a href="https://wa.me/8801743786512?text=Hello%20S.mart%2C%20I%20would%20like%20to%20order%20from%20S.mart." target="_blank" rel="noopener">Order Now ↗</a>
+  </div>
+</section>
+<section class="schedule">
+  <div><p class="eyebrow">STORE SCHEDULE</p><h2>When we're available</h2></div>
+  <p id="schedule-text"><strong>Friday & Saturday: CLOSED</strong><br>Product handover and order activity are paused on Fridays and Saturdays. Please contact us on WhatsApp on other days.</p>
+</section>
+<section class="order-section" id="place-order">
+  <p class="eyebrow">ORDER REQUEST</p><h2>Send an order request</h2>
+  <p>Choose an item and quantity. This sends a request for the store to review; it is not a payment or confirmed purchase. Please involve a parent/guardian and follow school rules.</p>
+  <form id="public-order-form" class="public-order-form">
+    <label>Your name<input name="customer_name" required maxlength="80" autocomplete="name" placeholder="Name"></label>
+    <label>Class (optional)<input name="class_name" maxlength="30" placeholder="e.g. Class 6"></label>
+    <label>WhatsApp contact (optional)<input name="contact" maxlength="30" placeholder="Only if you want a reply"></label>
+    <label>Product<select name="product_id" id="order-product" required><option value="">Loading products…</option></select></label>
+    <label>Quantity<input name="quantity" type="number" min="1" max="20" value="1" required></label>
+    <button class="primary" type="submit">Submit order request</button><p id="order-message" class="form-message" aria-live="polite"></p>
+  </form>
+  <p class="privacy-note">Please do not enter student ID, passwords, payment details, or other private information.</p>
+</section>
+</main>
+<footer><div class="brand footer-brand"><span class="brand-name">S.mart<small>S POINT MART</small></span></div><p>Founder: Shuvro M Roy · For eligible RCESC students under Class 8 only.</p><small>Pokémon is a trademark of its respective owner. This independent catalogue is not affiliated with or endorsed by The Pokémon Company.</small></footer>
+<script>window.PRODUCTS = [
+  {"id":"booster","name":"Booster Packs","price":40,"unit":"Fixed Price · 1 pack","category":"Booster Packs","image":"booster-packs(2).webp","description":"Choose individual booster packs. Fixed selling price: ৳40 per pack — not for the whole display.","auth":"Authenticity details to be confirmed."},
+  {"id":"anime-booster","name":"Anime Booster Pack","price":40,"unit":"Fixed Price · 1 pack","category":"Booster Packs","image":"anime-booster-pack.webp","description":"Anime booster pack. Fixed selling price: ৳40 per pack.","auth":"Authenticity details to be confirmed."},
+  {"id":"mini-pack","name":"Mini Pack","price":30,"unit":"Fixed Price · 1 pack","category":"Booster Packs","image":"mini-pack.webp","description":"Mini Pack. Fixed selling price: ৳30 per pack.","auth":"Authenticity details to be confirmed."},
+  {"id":"black","name":"Black","price":370,"unit":"Fixed Price","category":"Card Collection","image":"black(1).webp","description":"Black Pokémon card collection box. Fixed selling price: ৳370.","auth":"Authenticity details to be confirmed."},
+  {"id":"golden","name":"Golden","price":360,"unit":"Fixed Price","category":"Card Collection","image":"golden(1).webp","description":"Golden Pokémon card collection box. Fixed selling price: ৳360 with free shipping for eligible RCESC students.","auth":"Authenticity details to be confirmed."},
+  {"id":"silver","name":"Silver","price":350,"unit":"Fixed Price","category":"Card Collection","image":"silver(1).webp","description":"Silver Pokémon card collection box. Fixed selling price: ৳350 with free shipping for eligible RCESC students.","auth":"Authenticity details to be confirmed."},
+  {"id":"venusaur","name":"Venusaur Holo","price":17500,"unit":"Fixed Price","category":"Individual Cards","image":"mega-card.webp","description":"Venusaur holographic individual card (100 HP, Stage 2) in a protective case. Fixed selling price: ৳17,500 with free shipping.","auth":"Authenticity details to be confirmed."},
+  {"id":"mega-card","name":"Mega Card","price":10,"unit":"Fixed Price · 1 piece","category":"Individual Cards","image":"mega-card.webp","description":"Mega Card. Fixed selling price: ৳10 per piece.","auth":"Authenticity details to be confirmed."},
+  {"id":"card-sleeves","name":"Handmade Card Sleeves","price":40,"unit":"20 pieces · ৳2 each","category":"Handmade Products","image":"sleeves.webp","description":"Protective clear sleeves for Pokémon cards. Selling price: ৳40 for 20 pieces.","auth":"Handmade accessory; not an official Pokémon product."},
+  {"id":"pokemon-bookmarks","name":"Handmade Pokémon Bookmarks","price":10,"unit":"1 piece","category":"Handmade Products","image":"bookmarks.webp","description":"Handmade folded-paper Pokémon character bookmarks. Selling price: ৳10 each.","auth":"Handmade fan-made accessory; not an official Pokémon product."},
+  {"id":"pokemon-card-holder","name":"Pokémon Card Holder","price":65,"unit":"Holds 20+ cards","category":"Handmade Products","image":"holder.webp","description":"A handmade Pokémon-themed holder that can hold more than 20 cards. Selling price: ৳65.","auth":"Handmade accessory; not an official Pokémon product."},
+  {"id":"pokemon-mini-notebook","name":"Pokémon Card Size Mini Notebook","price":50,"unit":"Choose Plant, Water, or Fire Type","category":"Handmade Products","image":"notebook.webp","description":"Pocket-size handmade notebook inspired by Pokémon card dimensions. Available in three versions: Plant (Grass), Water, and Fire. Selling price: ৳50. Select your preferred type when ordering.","auth":"Handmade fan-made stationery; not an official Pokémon product."}
+];</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="storefront.js"></script>
+</body></html>

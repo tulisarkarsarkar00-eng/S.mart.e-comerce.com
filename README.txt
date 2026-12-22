@@ -1,0 +1,1 @@
+S.mart full website + real backend-connected admin dashboard. Read README-ADMIN.md before publishing. Configure supabase-config.js, run supabase-schema.sql and supabase-seed-products.sql, create an Auth admin user and allowlist its UUID, then upload the entire folder to GitHub Pages. Never put service_role keys in browser files.
